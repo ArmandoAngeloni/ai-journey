@@ -9,8 +9,7 @@ Poi esegui:  python esercizi_01.py
 # Restituisci la stringa "Ciao, <nome>! Benvenuto nel corso di AI."
 # Esempio: benvenuto("Armando") -> "Ciao, Armando! Benvenuto nel corso di AI."
 def benvenuto(nome):
-    # SCRIVI QUI
-    pass
+    return f"Ciao, {nome}! Benvenuto nel corso di AI."
 
 
 # Esercizio 2
@@ -19,17 +18,17 @@ def benvenuto(nome):
 # Suggerimento: round(numero, 4)
 # Esempio: costo(250_000, 3.0) -> 0.75
 def costo(token, prezzo):
-    # SCRIVI QUI
-    pass
+    return round((token / 1_000_000) * prezzo, 4)
 
 
 # Esercizio 3
 # Stima grossolana: 1 token ~ 4 caratteri.
 # Restituisci il numero stimato di token di un testo come INTERO (usa //).
 # Esempio: stima_token("ciao a tutti") -> 3   (12 caratteri // 4)
-def stima_token(testo):
-    # SCRIVI QUI
-    pass
+def stima_token(testo): 
+    p = len(testo)
+    token = p // 4
+    return token
 
 
 # Esercizio 4
@@ -37,7 +36,7 @@ def stima_token(testo):
 # togli gli spazi all'inizio e alla fine e rendilo tutto minuscolo.
 # Esempio: pulisci("   Ciao MONDO  ") -> "ciao mondo"
 def pulisci(testo):
-    # SCRIVI QUI
+    return testo.strip().lower()
     pass
 
 
@@ -48,8 +47,8 @@ def pulisci(testo):
 # Esempio: crea_prompt("Python", "Cos'è una lista?")
 #   -> "Sei un esperto di Python. Rispondi in italiano: Cos'è una lista?"
 def crea_prompt(argomento, domanda, lingua="italiano"):
-    # SCRIVI QUI
-    pass
+    return f"Sei un esperto di {argomento}. Rispondi in {lingua}: {domanda}"
+
 
 
 # Esercizio 6
@@ -58,7 +57,7 @@ def crea_prompt(argomento, domanda, lingua="italiano"):
 # Esempio: temperatura_valida(0.7) -> True ; temperatura_valida(1.5) -> False
 def temperatura_valida(t):
     # SCRIVI QUI
-    pass
+    return 0.0 <= t <= 1.0
 
 
 # ---------------------------------------------------------------
