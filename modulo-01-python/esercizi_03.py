@@ -22,7 +22,7 @@ def classifica_temperatura(t):
     else:
         return "creativo"   
     
-    pass
+    
 
 
 # Esercizio 2  (for su una stringa + accumulatore)
@@ -36,7 +36,7 @@ def pulisci_parola(parola):
         if c.isalnum():
             pulita += c.lower()
     return pulita
-    pass
+    
 
 
 # Esercizio 3  (il filtro di sicurezza, versione finale!)
@@ -53,7 +53,7 @@ def contiene_vietate(testo, vietate):
         if parola in parole_vietate:
             return True
     return False
-    pass
+    
 
 
 # Esercizio 4  (contare con un dizionario)
@@ -67,7 +67,7 @@ def conta_parole(testo):
         if parola_pulita:
             conteggio[parola_pulita] = conteggio.get(parola_pulita, 0) + 1
     return conteggio
-    pass
+    
 
 
 # Esercizio 5  (somma con un ciclo su lista di dizionari)
@@ -80,7 +80,7 @@ def totale_token(conversazione):
     for messaggio in conversazione:
         totale += len(messaggio["content"]) // 4
     return totale   
-    pass
+    
 
 
 # Esercizio 6  (zip: la tua prima metrica di Machine Learning!)
@@ -95,7 +95,7 @@ def accuratezza(previsioni, etichette):
     corrette = sum(1 for p, e in zip(previsioni, etichette) if p == e)
     totale = len(previsioni)
     return round(corrette / totale, 2)  
-    pass
+    
 
 
 # Esercizio 7 ⭐  (break + reversed: la memoria di un chatbot)
@@ -114,7 +114,7 @@ def tronca_conversazione(conversazione, max_token):
         messaggi_tenuti.append(messaggio)
         token_totali += token_messaggio
     return list(reversed(messaggi_tenuti))
-    pass
+    
 
 
 # ---------------------------------------------------------------
