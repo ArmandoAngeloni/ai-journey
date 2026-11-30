@@ -1,0 +1,159 @@
+<title>Percorso AI Engineer</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: colonna unica tipo "registro di laboratorio", 13 moduli in sequenza con barra di avanzamento in alto */
+:root {
+  --bg: #f5f7f8; --surface: #ffffff; --fg: #17212b; --muted: #5b6b78; --line: #dbe2e7;
+  --accent: #0b7a75; --accent-soft: #d8efed;
+  --t-base: #6a5acd; --t-ml: #c2410c; --t-llm: #0b7a75; --t-pro: #1d4ed8;
+  --f-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #10161c; --surface: #172029; --fg: #e4eaef; --muted: #93a3b0; --line: #2a3742;
+  --accent: #3cc4bc; --accent-soft: #163a3a;
+  --t-base: #a99cf0; --t-ml: #f59e6b; --t-llm: #3cc4bc; --t-pro: #7aa2ff; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #10161c; --surface: #172029; --fg: #e4eaef; --muted: #93a3b0; --line: #2a3742;
+  --accent: #3cc4bc; --accent-soft: #163a3a;
+  --t-base: #a99cf0; --t-ml: #f59e6b; --t-llm: #3cc4bc; --t-pro: #7aa2ff; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--f-body); font-size: 15px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 2rem 4rem; }
+.wrap { max-width: 860px; margin: 0 auto; display: grid; gap: 1.5rem; }
+h1, h2 { font-family: var(--f-display); text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); letter-spacing: -0.02em; }
+.lead { color: var(--muted); max-width: 62ch; margin: .4rem 0 0; }
+.meta { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; font-family: var(--f-mono); font-size: .8rem; color: var(--muted); }
+.meta b { color: var(--fg); font-weight: 600; }
+.progress { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); padding-block: .75rem; border-bottom: 1px solid var(--line); display: grid; gap: .4rem; }
+.bar { height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+.bar > i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .3s; }
+.progress-row { display: flex; justify-content: space-between; font-family: var(--f-mono); font-size: .8rem; font-variant-numeric: tabular-nums; }
+.legend { display: flex; flex-wrap: wrap; gap: .5rem; }
+.chip { font-family: var(--f-mono); font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; padding: .15rem .5rem; border-radius: 3px; border: 1px solid currentColor; }
+.chip.base { color: var(--t-base); } .chip.ml { color: var(--t-ml); } .chip.llm { color: var(--t-llm); } .chip.pro { color: var(--t-pro); }
+.modules { display: grid; gap: .75rem; }
+details.mod { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--trk); border-radius: 6px; }
+details.mod.done { opacity: .75; }
+summary { list-style: none; cursor: pointer; padding: 1rem 1.1rem; display: grid; grid-template-columns: 3.2rem 1fr auto; gap: .75rem; align-items: center; }
+summary::-webkit-details-marker { display: none; }
+summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+.num { font-family: var(--f-mono); font-size: 1.1rem; font-weight: 600; color: var(--trk); }
+.mtitle { min-width: 0; }
+.mtitle h2 { font-size: 1.1rem; }
+.mtitle small { display: block; color: var(--muted); font-family: var(--f-mono); font-size: .75rem; margin-top: .15rem; }
+.count { font-family: var(--f-mono); font-size: .8rem; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.body { padding: 0 1.1rem 1.1rem 5.05rem; display: grid; gap: .6rem; }
+@media (max-width: 560px) { .body { padding-left: 1.1rem; } summary { grid-template-columns: 2.4rem 1fr auto; } }
+label.item { display: flex; gap: .6rem; align-items: flex-start; cursor: pointer; }
+label.item input { margin-top: .3rem; accent-color: var(--accent); width: 16px; height: 16px; flex: none; }
+label.item.proj { padding: .6rem .75rem; background: var(--accent-soft); border-radius: 4px; }
+label.item.proj span::before { content: "PROGETTO  "; font-family: var(--f-mono); font-size: .7rem; letter-spacing: .08em; color: var(--accent); font-weight: 600; }
+label.item input:checked + span { text-decoration: line-through; color: var(--muted); }
+.how { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 1.1rem 1.25rem; }
+.how h2 { font-size: 1.05rem; margin-bottom: .5rem; }
+.how ol { margin: 0; padding-left: 1.2rem; display: grid; gap: .35rem; }
+.note { font-size: .8rem; color: var(--muted); }
+button.reset { font: inherit; font-size: .8rem; background: none; border: 1px solid var(--line); color: var(--muted); border-radius: 4px; padding: .3rem .7rem; cursor: pointer; justify-self: start; }
+button.reset:focus-visible { outline: 2px solid var(--accent); }
+@media (prefers-reduced-motion: reduce) { .bar > i { transition: none; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Percorso AI Engineer</h1>
+    <p class="lead">Da Python base ad AI Engineer in circa 7 mesi, con 10 ore a settimana. Due binari: Machine Learning classico e applicazioni con LLM. Ogni modulo si chiude con un progetto vero da mettere nel portfolio.</p>
+  </header>
+  <div class="meta">
+    <span>Inizio <b>1 dic 2026</b></span>
+    <span>Durata <b>29 settimane</b></span>
+    <span>Ritmo <b>10 h/sett</b></span>
+    <span>Fine stimata <b id="end">giu 2027</b></span>
+  </div>
+  <div class="progress" aria-live="polite">
+    <div class="progress-row"><span id="pct">0% completato</span><span id="cnt">0 / 0</span></div>
+    <div class="bar"><i id="fill"></i></div>
+    <div class="legend"><span class="chip base">Fondamenta</span><span class="chip ml">Machine Learning</span><span class="chip llm">LLM e agenti</span><span class="chip pro">Produzione</span></div>
+  </div>
+
+  <section class="how">
+    <h2>Come funziona ogni settimana (10 ore: 4 sessioni da 2 ore + 2 ore di progetto)</h2>
+    <ol>
+      <li>Quiz di ripasso (5 min) sulla lezione precedente.</li>
+      <li>Lezione in chat con Claude: concetto, esempio di codice, domande.</li>
+      <li>Esercizi nel file <code>esercizi.py</code> del modulo: lanci <code>python esercizi.py</code> e i test ti dicono se è giusto.</li>
+      <li>Revisione del tuo codice, poi spunti la lezione qui sotto.</li>
+    </ol>
+  </section>
+
+  <div class="modules" id="mods"></div>
+  <button class="reset" id="reset" type="button">Azzera i progressi</button>
+  <p class="note">I segni di spunta restano salvati solo in questo browser.</p>
+</div>
+
+<script>
+const T = { base: "var(--t-base)", ml: "var(--t-ml)", llm: "var(--t-llm)", pro: "var(--t-pro)" };
+const M = [
+  ["00","Setup dell'ambiente","base",1,["Terminale PowerShell: muoversi tra cartelle","Python, pip e ambienti virtuali (venv)","VS Code con estensione Python","Git e GitHub: commit, push, repository"],"Repository GitHub \"ai-journey\" con il primo commit"],
+  ["01","Python solido","base",2,["Variabili, tipi, operatori, input/output","Liste, dizionari, tuple, set","Condizioni e cicli","Funzioni, parametri, valori di ritorno","File, errori ed eccezioni","Classi e oggetti","Moduli, pacchetti e pip"],"Gestore spese da riga di comando"],
+  ["02","Python per i dati","base",2,["NumPy: array e operazioni vettoriali","Pandas: DataFrame, filtri, groupby","Pulizia dei dati: valori mancanti, tipi","Grafici con Matplotlib","Jupyter Notebook"],"Analisi di un dataset reale con grafici"],
+  ["03","Matematica essenziale","base",2,["Vettori, prodotto scalare, distanza","Matrici e moltiplicazione","Derivate e gradiente (intuizione)","Probabilità e statistica di base"],"Notebook con esempi visivi di ogni concetto"],
+  ["04","Machine Learning classico","ml",3,["Cos'è il ML: supervisionato e non","Regressione lineare","Classificazione: logistic regression, alberi","Train/test split, overfitting, cross-validation","Metriche: accuracy, precision, recall, MAE","Feature engineering e pipeline scikit-learn","Clustering con K-means"],"Previsione prezzi case + classificatore di email"],
+  ["05","Deep Learning con PyTorch","ml",3,["Tensori e autograd","Il neurone e la rete neurale","Training loop: loss, ottimizzatore, epoche","Reti convoluzionali per le immagini","Usare la GPU e salvare i modelli","Transfer learning"],"Classificatore di immagini"],
+  ["06","Come funzionano gli LLM","llm",2,["Tokenizzazione","Embedding e similarità","Attention e architettura Transformer","Pre-training, fine-tuning, RLHF","Limiti: allucinazioni, finestra di contesto"],"Mini-tokenizer + esploratore di embedding"],
+  ["07","LLM via API","llm",2,["Prima chiamata all'API di Claude","Prompt engineering: ruolo, esempi, struttura","Output strutturati in JSON","Streaming e conversazioni multi-turno","Costi, token e prompt caching"],"Assistente che riassume documenti"],
+  ["08","RAG","llm",3,["Perché serve il RAG","Chunking dei documenti","Embedding e database vettoriali","Retrieval: ricerca semantica e ibrida","Reranking e citazione delle fonti"],"Chatbot sui tuoi PDF aziendali"],
+  ["09","Agenti e tool use","llm",3,["Tool use: il modello chiama funzioni","Il ciclo agentico","MCP: collegare strumenti e dati","Memoria e pianificazione","Sistemi multi-agente"],"Agente che usa strumenti reali"],
+  ["10","Valutazione e sicurezza","pro",2,["Creare un set di test (eval)","LLM-as-judge","Prompt injection e difese","Monitorare costi e latenza"],"Suite di eval per il chatbot RAG"],
+  ["11","Deploy in produzione","pro",2,["API con FastAPI","Docker","Pubblicare sul cloud","Logging e monitoraggio"],"App pubblicata online"],
+  ["12","Capstone e portfolio","pro",2,["Scegliere e progettare il progetto","Costruirlo","README, demo e presentazione","CV e profilo LinkedIn da AI Engineer"],"Progetto completo da mostrare ai recruiter"]
+];
+const KEY = "ai-path-v1";
+let state = {};
+try { state = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { state = {}; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+
+const start = new Date(2026, 11, 1);
+const fmt = d => d.toLocaleDateString("it-IT", { month: "short", year: "numeric" });
+let wk = 0;
+const host = document.getElementById("mods");
+M.forEach(([n, title, trk, weeks, topics, proj], mi) => {
+  const from = new Date(start.getTime() + wk * 7 * 864e5); wk += weeks;
+  const d = document.createElement("details");
+  d.className = "mod"; d.style.setProperty("--trk", T[trk]);
+  const items = topics.map((t, i) => [`m${mi}t${i}`, t, false]).concat([[`m${mi}p`, proj, true]]);
+  d.innerHTML = `<summary><span class="num">${n}</span><span class="mtitle"><h2>${title}</h2><small>${weeks} sett · da ${fmt(from)}</small></span><span class="count"></span></summary>
+    <div class="body">${items.map(([id, t, p]) => `<label class="item${p ? " proj" : ""}"><input type="checkbox" id="${id}"><span>${t}</span></label>`).join("")}</div>`;
+  host.appendChild(d);
+});
+document.getElementById("end").textContent = fmt(new Date(start.getTime() + wk * 7 * 864e5));
+
+function render() {
+  const boxes = [...document.querySelectorAll("#mods input")];
+  boxes.forEach(b => b.checked = !!state[b.id]);
+  let firstOpen = null;
+  document.querySelectorAll("details.mod").forEach(d => {
+    const bs = d.querySelectorAll("input"), done = [...bs].filter(b => b.checked).length;
+    d.querySelector(".count").textContent = `${done}/${bs.length}`;
+    d.classList.toggle("done", done === bs.length);
+    if (!firstOpen && done < bs.length) firstOpen = d;
+  });
+  if (firstOpen && !document.querySelector("details.mod[open]")) firstOpen.open = true;
+  const done = boxes.filter(b => b.checked).length, pct = Math.round(done / boxes.length * 100);
+  document.getElementById("fill").style.width = pct + "%";
+  document.getElementById("pct").textContent = pct + "% completato";
+  document.getElementById("cnt").textContent = `${done} / ${boxes.length}`;
+}
+host.addEventListener("change", e => { if (e.target.matches("input")) { state[e.target.id] = e.target.checked; save(); render(); } });
+let armed = false;
+const rb = document.getElementById("reset");
+rb.addEventListener("click", () => {
+  if (!armed) { armed = true; rb.textContent = "Clicca di nuovo per confermare"; setTimeout(() => { armed = false; rb.textContent = "Azzera i progressi"; }, 3000); return; }
+  state = {}; save(); armed = false; rb.textContent = "Azzera i progressi"; render();
+});
+render();
+</script>

@@ -1,0 +1,14 @@
+# Ambiente virtuale: si ricrea con "python -m venv .venv", non va su GitHub
+.venv/
+
+# File temporanei di Python
+__pycache__/
+*.pyc
+
+# Segreti: chiavi API e password NON vanno MAI su GitHub
+.env
+
+# File di sistema e degli editor
+.vscode/
+Thumbs.db
+.ipynb_checkpoints/
