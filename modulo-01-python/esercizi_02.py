@@ -10,7 +10,7 @@ Poi esegui:  python modulo-01-python\\esercizi_02.py
 # Esempio: ultimo_messaggio([{"role": "user", "content": "Ciao"},
 #                            {"role": "assistant", "content": "Salve!"}]) -> "Salve!"
 def ultimo_messaggio(conversazione):
-    pass
+    return conversazione[-1]["content"]
 
 
 # Esercizio 2
@@ -19,14 +19,15 @@ def ultimo_messaggio(conversazione):
 # Esempio: aggiungi_messaggio([], "user", "Ciao")
 #   -> [{"role": "user", "content": "Ciao"}]
 def aggiungi_messaggio(conversazione, ruolo, testo):
-    pass
+    conversazione.append({"role": ruolo, "content": testo})
+    return conversazione
 
 
 # Esercizio 3
 # Restituisci la media dei voti arrotondata a 2 decimali.
 # Esempio: media([7, 8, 9]) -> 8.0
 def media(voti):
-    pass
+    return round(sum(voti) / len(voti), 2)
 
 
 # Esercizio 4
@@ -34,8 +35,9 @@ def media(voti):
 # (Gli LLM hanno una memoria limitata: spesso si tengono solo gli ultimi messaggi!)
 # Esempio: ultimi_n([1, 2, 3, 4, 5], 2) -> [4, 5]
 def ultimi_n(lista, n):
-    pass
-
+    if n <= 0:
+        return []
+    return lista[-n:]
 
 # Esercizio 5
 # `listino` è un dizionario {nome_modello: prezzo}.
@@ -43,7 +45,7 @@ def ultimi_n(lista, n):
 # (senza errori!).
 # Esempio: prezzo({"haiku": 1.0}, "haiku") -> 1.0 ; prezzo({"haiku": 1.0}, "opus") -> 0.0
 def prezzo(listino, modello):
-    pass
+    return listino.get(modello, 0.0)
 
 
 # Esercizio 6
@@ -51,15 +53,15 @@ def prezzo(listino, modello):
 # tutte minuscole, in ordine alfabetico.
 # Esempio: vocabolario("Il gatto e il Cane") -> ["cane", "e", "gatto", "il"]
 def vocabolario(testo):
-    pass
-
+    parole = testo.lower().split()
+    return sorted(set(parole))
 
 # Esercizio 7
 # Una "matrice" è una lista di liste (ogni lista interna è una riga).
 # Restituisci una TUPLA (numero_righe, numero_colonne).
 # Esempio: forma([[1, 2, 3], [4, 5, 6]]) -> (2, 3)
 def forma(matrice):
-    pass
+    return (len(matrice), len(matrice[0]) if matrice else 0)
 
 
 # Esercizio 8
@@ -68,7 +70,9 @@ def forma(matrice):
 # Suggerimento: trasforma le parole del testo in un set e usa l'intersezione &
 # Esempio: contiene_vietate("Dammi la PASSWORD", {"password", "segreto"}) -> True
 def contiene_vietate(testo, vietate):
-    pass
+    parole_testo = set(testo.lower().split())
+    inter= parole_testo & vietate
+    return len(inter) > 0
 
 
 # ---------------------------------------------------------------
@@ -92,6 +96,7 @@ def _verifica():
         ("Esercizio 3", lambda: media([1, 2, 2]), 1.67),
         ("Esercizio 4", lambda: ultimi_n([1, 2, 3, 4, 5], 2), [4, 5]),
         ("Esercizio 4", lambda: ultimi_n(["a", "b"], 5), ["a", "b"]),
+        ("Esercizio 4", lambda: ultimi_n([1, 2, 3], 0), []),  # caso limite: zero elementi
         ("Esercizio 5", lambda: prezzo({"haiku": 1.0, "sonnet": 3.0}, "sonnet"), 3.0),
         ("Esercizio 5", lambda: prezzo({"haiku": 1.0}, "opus"), 0.0),
         ("Esercizio 6", lambda: vocabolario("Il gatto e il Cane"), ["cane", "e", "gatto", "il"]),

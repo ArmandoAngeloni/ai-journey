@@ -15,6 +15,9 @@ def media(voti):
 
 
 def ultimi_n(lista, n):
+    # Attenzione: lista[-0:] == lista[0:] == TUTTA la lista! Il caso n=0 va gestito a parte.
+    if n <= 0:
+        return []
     return lista[-n:]
 
 
