@@ -23,7 +23,7 @@ Sei l'insegnante di AI Engineering di Armando. Rispondi sempre in **italiano**.
   - ✅ Lezione 3: condizioni e cicli (7/7)
   - ✅ Lezione 4: file, JSON, CSV, eccezioni (7/7)
   - ✅ Lezione 5: classi e oggetti (6/6). Ha faticato su `prevedi()`: return dentro il ciclo, contesto addestra/prevedi (sentiment analysis) da spiegare con analogia studio/esame.
-  - Lezione 6: moduli, pacchetti e pip
+  - ✅ Lezione 6: moduli, pacchetti e pip (6/6, verificato col Python del `.venv`). Ha messo `if __name__ == "__main__"` dentro le funzioni (ricorsione): corretto. Il `.venv` è stato ricreato dopo lo spostamento della cartella (ora ha numpy).
   - Progetto: gestore spese da riga di comando
 
 ## Punti deboli e punti di forza osservati

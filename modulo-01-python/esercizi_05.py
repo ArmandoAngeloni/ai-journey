@@ -131,7 +131,7 @@ class ClassificatoreParole:
                     punteggi[etichetta] = punteggi.get(etichetta, 0) + n
         if not punteggi:                     
           return None                       
-        return max(punteggi, key=punteggi.get)
+        git add .return max(punteggi, key=punteggi.get)
 
 
 # ---------------------------------------------------------------
